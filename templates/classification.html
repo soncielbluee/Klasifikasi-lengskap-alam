@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% from "macros.html" import model_picker, training_notice, result_panel %}
+{% from "macros.html" import band %}
+{% block title %}Klasifikasi gambar | NatureLens AI{% endblock %}
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/features.css') }}">
+{{ band("Klasifikasi gambar", 'Unggah gambar lanskap berformat <span class="u">JPG, JPEG, atau PNG</span> (maksimal ' ~ max_mb ~ ' MB) untuk memprediksi kategori atau membandingkan kedua model sekaligus.', "image") }}
+<div class="wrap page">
+  {{ training_notice(models, ['custom_cnn', 'densenet121']) }}
+  <div class="workspace">
+    <form id="classify-form" data-max-mb="{{ max_mb }}" novalidate>
+      <label class="dropzone" id="dropzone">
+        <input type="file" id="file" accept=".jpg,.jpeg,.png,image/jpeg,image/png">
+        <span class="scan-card"><img id="preview" alt="Pratinjau gambar yang dipilih" hidden></span>
+        <span class="dropzone-text"><strong>Tarik gambar ke sini</strong> atau klik untuk memilih berkas</span>
+      </label>
+      <ol class="scan-steps" id="scan-steps" aria-live="polite" hidden>
+        <li>Image Uploaded</li>
+        <li>Checking Image Quality</li>
+        <li>Preparing AI Models</li>
+        <li>Analyzing Image</li>
+        <li>Prediction Completed</li>
+      </ol>
+      {% include "_quality.html" %}
+      {{ model_picker(models) }}
+      <button class="button" type="submit" id="predict" disabled>Predict</button>
+      <button class="button secondary" type="button" id="compare" disabled>Compare Both Models</button>
+      <p class="loading" id="loading" hidden><span class="spinner"></span> Sedang memproses. Pemuatan model pertama kali bisa agak lama.</p>
+      <p class="error" id="error" role="alert" hidden></p>
+    </form>
+    {{ result_panel() }}
+  </div>
+  <section class="compare" id="compare-result" aria-live="polite" hidden>
+    <h2>AI Model Comparison Prediction</h2>
+    <div class="metric-columns" data-field="columns"></div>
+    <p class="verdict" data-field="verdict"></p>
+    <p class="hint">Confidence adalah keyakinan masing-masing model, bukan jaminan kebenaran.</p>
+  </section>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/features.js') }}"></script>{% endblock %}

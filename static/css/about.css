@@ -1,0 +1,64 @@
+/* Halaman About: ceria, dengan animasi 2D. Warna mengikuti style.css. */
+.about .scene { position: relative; margin-bottom: 2.5rem; }
+.about .scene svg { display: block; width: 100%; height: 340px; border-radius: 28px; }
+.bubble { position: absolute; top: 1.4rem; left: 27%; max-width: 270px; background: #fff; padding: .7rem 1.1rem; border-radius: 20px 20px 20px 4px; font: 500 1.05rem var(--serif); color: var(--forest); box-shadow: 0 10px 22px -12px rgba(31,61,47,.5); animation: pop 4s ease-in-out infinite; }
+.mascot { animation: hop 2.6s ease-in-out infinite; }
+.leaf { transform-origin: 250px 176px; animation: wag 2s ease-in-out infinite; }
+.eyes { transform-origin: 250px 225px; animation: blink 4s infinite; }
+.sun { transform-origin: 930px 80px; animation: turn 30s linear infinite; }
+.cloud { animation: sail 18s ease-in-out infinite alternate; }
+.cloud.c2 { animation-duration: 24s; animation-direction: alternate-reverse; }
+@keyframes hop { 50% { transform: translateY(-12px); } }
+@keyframes pop { 50% { transform: translateY(-6px); } }
+@keyframes wag { 50% { transform: rotate(14deg); } }
+@keyframes blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.1); } }
+@keyframes turn { to { transform: rotate(360deg); } }
+@keyframes sail { from { transform: translateX(-40px); } to { transform: translateX(120px); } }
+
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin: 2.5rem 0; }
+.blob { padding: 1.8rem; border-radius: 34px 14px 34px 14px; }
+.blob.sand { background: #f1e4c6; }
+.blob.leafy { background: var(--mist); }
+.chips { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+.chips li { background: #fff; border-radius: 999px; padding: .3rem .9rem; font-size: .95rem; cursor: default; }
+.chips li:hover { animation: wiggle .45s ease; }
+@keyframes wiggle { 25% { transform: rotate(-6deg) scale(1.06); } 75% { transform: rotate(6deg) scale(1.06); } }
+
+.lesson { display: grid; grid-template-columns: 2fr 3fr; gap: 2.5rem; align-items: center; background: #fbfaf4; border: 2px dashed var(--sage); border-radius: 28px; padding: 2rem; margin-bottom: 1.5rem; }
+.lesson.flip { grid-template-columns: 3fr 2fr; }
+.lesson.flip svg { order: 2; }
+.lesson svg { width: 100%; height: auto; overflow: visible; }
+.stack rect { animation: glow 3.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.stack rect:nth-child(2) { animation-delay: .4s; }
+.stack rect:nth-child(3) { animation-delay: .8s; }
+.stack rect:nth-child(4) { animation-delay: 1.2s; }
+@keyframes glow { 0%, 40%, 100% { transform: scale(1); filter: none; } 20% { transform: scale(1.12); filter: drop-shadow(0 0 9px #c6a257); } }
+.label text { text-anchor: middle; font: 600 16px var(--sans); fill: var(--muted); }
+.links path { stroke-dasharray: 10 8; animation: flow 1.4s linear infinite; }
+@keyframes flow { to { stroke-dashoffset: -36; } }
+.nodes circle { transform-box: fill-box; transform-origin: center; animation: beat 2.5s ease-in-out infinite; }
+.nodes circle:nth-child(2) { animation-delay: .25s; }
+.nodes circle:nth-child(3) { animation-delay: .5s; }
+.nodes circle:nth-child(4) { animation-delay: .75s; }
+.nodes circle:nth-child(5) { animation-delay: 1s; }
+@keyframes beat { 15% { transform: scale(1.3); } 30% { transform: scale(1); } }
+.heat { animation: scan 7s ease-in-out infinite; }
+@keyframes scan { 33% { transform: translate(130px, 30px); } 66% { transform: translate(40px, 60px); } }
+.note { font-size: .9rem; color: var(--muted); }
+
+.about h2 + p { margin-top: 0; }
+.friends { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 1.4rem; max-width: none; margin: 1.5rem 0 2rem; }
+.friends a { display: grid; justify-items: center; gap: .4rem; text-decoration: none; font-weight: 600; }
+.friends img { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; border: 5px solid #fff; box-shadow: 0 10px 18px -10px rgba(31,61,47,.6); animation: hop 3s ease-in-out infinite; }
+.friends li:nth-child(2) img { animation-delay: .3s; }
+.friends li:nth-child(3) img { animation-delay: .6s; }
+.friends li:nth-child(4) img { animation-delay: .9s; }
+.friends li:nth-child(5) img { animation-delay: 1.2s; }
+
+@media (max-width: 800px) {
+  .pair, .lesson, .lesson.flip { grid-template-columns: minmax(0, 1fr); }
+  .lesson.flip svg { order: 0; }
+  .lesson { padding: 1.3rem; }
+  .about .scene svg { height: 240px; }
+  .bubble { position: static; margin: .8rem 0 0; max-width: none; }
+}

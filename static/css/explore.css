@@ -1,0 +1,13 @@
+/* Kartu foto 3D ringan di halaman Explorer (hanya memakai transform). */
+.entry figure { perspective: 900px; animation: drift 7s ease-in-out infinite; }
+.entry:nth-of-type(even) figure { animation-delay: -3.5s; }
+.entry figure img {
+  border: 5px solid #fff; border-radius: 8px;
+  box-shadow: 0 28px 38px -22px rgba(31, 61, 47, .6);
+  transform: rotateX(var(--rx, 4deg)) rotateY(var(--ry, -9deg));
+  transition: transform .25s ease-out, box-shadow .25s;
+}
+.entry:nth-of-type(even) figure img { transform: rotateX(var(--rx, 4deg)) rotateY(var(--ry, 9deg)); }
+.entry figure:hover { animation-play-state: paused; }
+.entry figure:hover img { box-shadow: 0 30px 40px -20px rgba(31, 61, 47, .65), 0 0 26px rgba(198, 162, 87, .55); }
+@keyframes drift { 50% { transform: translateY(-10px); } }

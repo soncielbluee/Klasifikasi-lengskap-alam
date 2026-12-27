@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% from "macros.html" import model_picker, training_notice, result_panel %}
+{% from "macros.html" import band %}
+{% block title %}Kamera | NatureLens AI{% endblock %}
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/features.css') }}">
+{{ band("Klasifikasi dari kamera", 'Arahkan kamera ke pemandangan atau foto lanskap. Foto hanya dikirim ke <span class="u">server lokal</span>, yaitu komputer yang menjalankan aplikasi ini.', "grid") }}
+<div class="wrap page">
+  {{ training_notice(models, ['custom_cnn', 'densenet121']) }}
+  <div class="workspace">
+    <div>
+      <div class="viewfinder">
+        <video id="video" playsinline muted hidden></video>
+        <img id="shot" alt="Foto yang diambil" hidden>
+        <p id="viewfinder-empty">Kamera belum aktif.</p>
+      </div>
+      <canvas id="canvas" hidden></canvas>
+      <p class="not-landscape" id="not-landscape" role="alert" hidden>Bukan menunjukkan gambar pemandangan, ganti gambar dengan pemandangan.</p>
+      <p class="notice" id="filter-missing" hidden>Penyaring "bukan pemandangan" belum dibuat. Jalankan sekali: <code>python scripts/build_landscape_filter.py</code></p>
+      <div class="controls">
+        <button class="button" type="button" id="start">Start Camera</button>
+        <button class="button" type="button" id="capture" hidden>Capture Photo</button>
+        <button class="button secondary" type="button" id="retake" hidden>Retake Photo</button>
+        <button class="button" type="button" id="predict" hidden>Predict Image</button>
+        <button class="button secondary" type="button" id="stop" hidden>Stop Camera</button>
+      </div>
+      {% include "_quality.html" %}
+      {{ model_picker(models) }}
+      <p class="loading" id="loading" hidden><span class="spinner"></span> Sedang memproses.</p>
+      <p class="error" id="error" role="alert" hidden></p>
+    </div>
+    {{ result_panel() }}
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/features.js') }}"></script><script src="{{ url_for('static', filename='js/camera.js') }}"></script>{% endblock %}

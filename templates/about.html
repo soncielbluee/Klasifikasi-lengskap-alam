@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% from "macros.html" import band %}
+{% block title %}About | NatureLens AI{% endblock %}
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/about.css') }}">
+{{ band("Tentang NatureLens AI", 'Proyek akademik "Klasifikasi Lanskap Alam Menggunakan <span class="u">Custom CNN dan DenseNet121</span> Berbasis Web dengan Grad-CAM".', "compass") }}
+<div class="wrap page about">
+
+  <div class="duo">
+    <section class="card">
+      <h2>Tujuan</h2>
+      <p>Membandingkan model yang dilatih dari nol dengan model transfer learning pada pembagian data yang sama, menyediakannya lewat aplikasi web interaktif, dan membuat keputusan model lebih mudah diperiksa.</p>
+    </section>
+    <section class="card">
+      <h2>Teknologi</h2>
+      <p>Aplikasi berjalan lokal di atas Flask dengan inferensi TensorFlow/Keras serta visualisasi interaktif.</p>
+      <ul class="tags">{% for t in ['Python & Flask', 'TensorFlow / Keras', 'Pillow & OpenCV', 'scikit-learn', 'Matplotlib & Chart.js', 'HTML, CSS & JavaScript'] %}<li>{{ t }}</li>{% endfor %}</ul>
+    </section>
+  </div>
+
+  <section class="scene">
+    <svg viewBox="0 0 1100 340" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Lensi, maskot lensa kamera, berdiri di perbukitan">
+      <rect width="1100" height="340" fill="#dce8df"/>
+      <g class="sun"><circle cx="930" cy="80" r="42" fill="#e6c679"/>
+        <path d="M930 14v18M930 128v18M864 80h18M978 80h18M883 33l13 13M964 114l13 13M977 33l-13 13M896 114l-13 13" stroke="#c6a257" stroke-width="6" stroke-linecap="round"/></g>
+      <g class="cloud c1" fill="#fff"><ellipse cx="160" cy="70" rx="56" ry="22"/><circle cx="145" cy="55" r="24"/><circle cx="185" cy="58" r="18"/></g>
+      <g class="cloud c2" fill="#fff"><ellipse cx="620" cy="110" rx="46" ry="18"/><circle cx="610" cy="96" r="20"/></g>
+      <path d="M0 250 L150 130 L260 215 L400 95 L560 240 L700 170 L860 250 L990 160 L1100 230 V340 H0Z" fill="#9aad93"/>
+      <path class="snow" d="M400 95 l34 33 -20 -5 -14 14 -14 -15 -18 6Z" fill="#fff"/>
+      <path d="M0 270 C180 210 300 300 480 260 S820 240 1100 280 V340 H0Z" fill="#4f7458"/>
+      <path d="M0 310 C220 270 420 345 660 305 S950 290 1100 315 V340 H0Z" fill="#1f3d2f"/>
+      <g class="mascot">
+        <g class="leaf"><path d="M250 176 C250 150 270 140 290 142 C288 166 272 178 250 176Z" fill="#6f9a5f"/></g>
+        <circle cx="250" cy="232" r="56" fill="#75553c"/>
+        <circle cx="250" cy="232" r="44" fill="#f5f3ea"/>
+        <g class="eyes" fill="#1d251f"><circle cx="233" cy="225" r="7"/><circle cx="267" cy="225" r="7"/></g>
+        <path d="M234 248 q16 14 32 0" fill="none" stroke="#1d251f" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="219" cy="242" r="7" fill="#e8a58f"/><circle cx="281" cy="242" r="7" fill="#e8a58f"/>
+        <path d="M230 286 v16 M270 286 v16" stroke="#75553c" stroke-width="9" stroke-linecap="round"/>
+      </g>
+    </svg>
+    <p class="bubble">Halo, aku Lensi! Yuk kenalan dengan NatureLens AI.</p>
+  </section>
+
+  <h2 id="custom-cnn">Custom CNN (Exploded View)</h2>
+  <p>Masukan <span class="u">160 × 160 piksel</span> melewati empat blok konvolusi, masing-masing berisi dua lapisan Conv 3 × 3 dengan Batch Normalization dan ReLU, Max Pooling, serta Dropout. Filternya 32, 64, 128, dan 256. Global Average Pooling meringkas feature map, lalu lapisan Dense 256 neuron dan keluaran Softmax menghasilkan peluang lima kelas.</p>
+  {% include "_cnn.html" %}
+
+  <h2>DenseNet121 dan Grad-CAM</h2>
+  <div class="duo">
+  <section class="lesson">
+    <svg viewBox="0 0 360 200" role="img" aria-label="Setiap lapisan terhubung ke semua lapisan sebelumnya">
+      <g class="links" fill="none" stroke="#c6a257" stroke-width="3">
+        <path d="M40 100 Q75 50 110 100"/><path d="M40 100 Q110 0 180 100"/><path d="M40 100 Q145 -40 250 100"/><path d="M40 100 Q180 230 320 100"/>
+        <path d="M110 100 Q145 150 180 100"/><path d="M110 100 Q180 190 250 100"/><path d="M110 100 Q215 -5 320 100"/>
+        <path d="M180 100 Q215 50 250 100"/><path d="M180 100 Q250 180 320 100"/><path d="M250 100 Q285 150 320 100"/>
+      </g>
+      <g class="nodes" fill="#1f3d2f"><circle cx="40" cy="100" r="17"/><circle cx="110" cy="100" r="17"/><circle cx="180" cy="100" r="17"/><circle cx="250" cy="100" r="17"/><circle cx="320" cy="100" r="17"/></g>
+    </svg>
+    <div>
+      <h2>DenseNet121</h2>
+      <p>Pada DenseNet, setiap lapisan dalam satu dense block menerima feature map dari semua lapisan sebelumnya, sehingga fitur dipakai ulang dan gradien mengalir lebih lancar. Proyek ini memakai bobot ImageNet dengan masukan 224 x 224. Tahap pertama hanya melatih klasifier baru; tahap fine-tuning membuka sebagian lapisan terakhir dengan learning rate kecil.</p>
+    </div>
+  </section>
+  <section class="lesson">
+    <svg viewBox="0 0 360 200" role="img" aria-label="Sorotan panas bergerak di atas gambar gunung">
+      <defs><radialGradient id="heat"><stop offset="0" stop-color="#e2412c" stop-opacity=".85"/><stop offset=".5" stop-color="#f6c344" stop-opacity=".6"/><stop offset="1" stop-color="#f6c344" stop-opacity="0"/></radialGradient>
+        <clipPath id="frame"><rect x="20" y="10" width="320" height="180" rx="16"/></clipPath></defs>
+      <g clip-path="url(#frame)">
+        <rect width="360" height="200" fill="#dce8df"/>
+        <path d="M20 190 L130 60 L205 135 L260 85 L340 165 V190Z" fill="#4f7458"/>
+        <path d="M130 60 l26 31 -15 -4 -10 11 -11 -12 -14 5Z" fill="#fff"/>
+        <circle class="heat" cx="130" cy="90" r="62" fill="url(#heat)"/>
+      </g>
+    </svg>
+    <div>
+      <h2>Grad-CAM</h2>
+      <p>Grad-CAM menghitung gradien skor kelas terhadap feature map konvolusi terakhir. Rata-rata gradien menjadi bobot tiap feature map. Jumlah berbobotnya, setelah nilai negatif dibuang, membentuk heatmap. Hasilnya kasar (7 x 7 lalu diperbesar) sehingga menunjukkan wilayah, bukan batas objek.</p>
+      <p class="note">Gambar di samping hanya ilustrasi. Heatmap asli ada di halaman <a href="/gradcam">Grad-CAM</a>.</p>
+    </div>
+  </section>
+  </div>
+
+  <h2>Dataset</h2>
+  <p>Sumber: <a href="https://www.kaggle.com/datasets/utkarshsaxenadn/landscape-recognition-image-dataset-12k-images" rel="noopener" target="_blank">Landscape Recognition Image Dataset (Kaggle)</a>. Dari 12.000 gambar dipakai 6.000 secara seimbang tanpa memindahkan data antar-split. Lima kelasnya: {{ classes|join(', ') }}.</p>
+  <ul class="friends">
+    {% for c in classes %}<li><a href="/explorer#{{ c|lower }}"><img src="{{ image_url(c|lower) }}" alt=""><span>{{ c }}</span></a></li>{% endfor %}
+  </ul>
+  {% include "_dataset_table.html" %}
+</div>
+{% endblock %}

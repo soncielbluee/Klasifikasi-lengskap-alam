@@ -1,0 +1,52 @@
+/* Image Quality Check, perbandingan prediksi, dan scanning 3D. Warna mengikuti style.css. */
+.quality { margin-top: 1.2rem; border-left: 4px solid var(--sage); background: #fbfaf4; padding: .9rem 1.2rem; }
+.quality[data-level="good"] { border-color: var(--forest); }
+.quality[data-level="acceptable"] { border-color: var(--gold); }
+.quality[data-level="poor"] { border-color: #8c2f1b; background: #f6e9e0; }
+.quality-title { font: 600 1.15rem var(--serif); color: var(--forest); margin-bottom: .4rem; }
+.quality[data-level="poor"] .quality-title { color: #8c2f1b; }
+.quality ul { list-style: none; padding: 0; margin: 0; font-size: .95rem; }
+.quality li { padding: .2rem 0; }
+.quality li small { display: block; color: var(--muted); }
+.quality-ack { display: block; margin-top: .7rem; font-weight: 500; cursor: pointer; }
+#compare { margin-left: .6rem; }
+
+.scan-card { position: relative; display: inline-block; max-width: 100%; border-radius: 6px; }
+.scan-card:has(img:not([hidden])) {
+  overflow: hidden; border: 4px solid #fff;
+  box-shadow: 0 22px 34px -18px rgba(31, 61, 47, .55);
+  animation: float3d 6s ease-in-out infinite;
+}
+@keyframes float3d {
+  0%, 100% { transform: perspective(900px) rotateX(4deg) rotateY(-7deg) translateY(0); }
+  50% { transform: perspective(900px) rotateX(2deg) rotateY(5deg) translateY(-7px); }
+}
+.is-scanning .scan-card { box-shadow: 0 0 0 2px var(--gold), 0 0 34px rgba(198, 162, 87, .65); transition: box-shadow .4s; }
+.is-scanning .scan-card::after {
+  content: ""; position: absolute; left: 0; right: 0; height: 22%; pointer-events: none;
+  background: linear-gradient(transparent, rgba(154, 173, 147, .45));
+  border-bottom: 2px solid var(--gold);
+  animation: scanline 1.6s ease-in-out infinite alternate;
+}
+@keyframes scanline { from { top: -22%; } to { top: 78%; } }
+
+.scan-steps { list-style: none; padding: 0; margin: 1.2rem 0 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; max-width: none; }
+.scan-steps li { border-top: 3px solid var(--line); padding-top: .4rem; font-size: .8rem; line-height: 1.3; color: var(--muted); transition: border-color .4s, color .4s; }
+.scan-steps li[data-state="active"] { border-color: var(--gold); color: var(--ink); font-weight: 600; }
+.scan-steps li[data-state="done"] { border-color: var(--forest); color: var(--forest); }
+.scan-steps li[data-state="failed"] { border-color: #8c2f1b; color: #8c2f1b; font-weight: 600; }
+
+.compare { margin-top: 3rem; animation: reveal .35s ease; }
+.compare .metric-card h3 { margin-top: 0; }
+.compare .big { font: 500 1.8rem var(--serif); color: var(--forest); margin: 0; }
+
+@media (max-width: 800px) {
+  .scan-steps { grid-template-columns: 1fr; }
+  .scan-steps li { border-top: 0; border-left: 3px solid var(--line); padding: .1rem 0 .1rem .7rem; }
+  .scan-steps li[data-state="active"] { border-color: var(--gold); }
+  .scan-steps li[data-state="done"] { border-color: var(--forest); }
+  #compare { margin: .6rem 0 0; }
+}
+
+.not-landscape { margin: 1rem 0 0; max-width: none; padding: 1rem 1.2rem; border: 2px solid #8c2f1b; border-radius: 6px; background: #f6e9e0; color: #8c2f1b; font-weight: 600; }
+#filter-missing { margin: 1rem 0 0; }

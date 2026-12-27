@@ -1,0 +1,44 @@
+{# Diagram interaktif Custom CNN. Angkanya mengikuti utils/models.py. #}
+{% set stages = [
+ ('Input', 'Input', '160×160×3', '160 × 160 × 3', 'Input Citra RGB', 'Gambar diubah ukurannya ke 160 × 160 piksel dengan tiga kanal warna (merah, hijau, biru), lalu nilainya dibagi 255 sehingga berada di rentang 0 sampai 1.', ['Resize 160 × 160', '3 kanal RGB', 'Normalisasi [0, 1]'], 'Belum ada yang dipelajari di sini. Tahap ini hanya menyeragamkan ukuran dan skala piksel.', 190, '#8a6f3c'),
+ ('Blok 1', 'Blok 1 (32)', '80×80×32', '80 × 80 × 32', 'Blok Konvolusi 1 (32 filter)', 'Dua lapisan konvolusi 3 × 3 dengan Batch Normalization dan ReLU, diikuti Max Pooling yang memperkecil resolusi menjadi setengahnya.', ['2 × Conv 3×3, 32', 'BatchNorm + ReLU', 'MaxPool 2×2', 'Dropout 0.10'], 'Lapisan awal CNN umumnya menangkap pola sederhana seperti tepi, garis cakrawala, dan peralihan warna.', 165, '#62806a'),
+ ('Blok 2', 'Blok 2 (64)', '40×40×64', '40 × 40 × 64', 'Blok Konvolusi 2 (64 filter)', 'Susunan yang sama dengan 64 filter. Resolusi menyusut menjadi 40 × 40.', ['2 × Conv 3×3, 64', 'BatchNorm + ReLU', 'MaxPool 2×2', 'Dropout 0.15'], 'Mulai menggabungkan tepi menjadi tekstur, misalnya riak pasir, buih ombak, atau daun.', 148, '#517559'),
+ ('Blok 3', 'Blok 3 (128)', '20×20×128', '20 × 20 × 128', 'Blok Konvolusi 3 (128 filter)', 'Jumlah filter digandakan menjadi 128 dan resolusi menjadi 20 × 20.', ['2 × Conv 3×3, 128', 'BatchNorm + ReLU', 'MaxPool 2×2', 'Dropout 0.20'], 'Tekstur dirangkai menjadi bagian yang lebih utuh, seperti lereng, tajuk pohon, atau dinding es.', 134, '#42684d'),
+ ('Blok 4', 'Blok 4 (256)', '10×10×256', '10 × 10 × 256', 'Blok Konvolusi 4 (256 filter)', 'Blok terdalam dengan 256 filter. Keluarannya berupa 256 feature map berukuran 10 × 10.', ['2 × Conv 3×3, 256', 'BatchNorm + ReLU', 'MaxPool 2×2', 'Dropout 0.25'], 'Fitur tingkat tinggi yang membantu membedakan kelima jenis lanskap.', 122, '#355b42'),
+ ('GAP', 'GAP', '256', '256', 'Global Average Pooling', 'Tiap feature map dirata-ratakan menjadi satu angka, sehingga hasilnya vektor berisi 256 nilai.', ['256 map → 256 nilai', 'Tanpa bobot tambahan'], 'Meringkas seberapa kuat tiap fitur muncul di seluruh gambar, dengan parameter jauh lebih sedikit daripada Flatten.', 112, '#66483a'),
+ ('Dense', 'Dense 256', '256', '256', 'Lapisan Dense 256', 'Lapisan terhubung penuh berisi 256 neuron dengan Batch Normalization, ReLU, dan Dropout.', ['Dense 256', 'BatchNorm + ReLU', 'Dropout 0.40'], 'Mengombinasikan ringkasan fitur menjadi pertimbangan untuk tiap kelas.', 130, '#85603f'),
+ ('Softmax', 'Softmax', '5 kelas', '5', 'Keluaran Softmax', 'Lima skor diubah menjadi probabilitas yang jumlahnya 1: Coast, Desert, Forest, Glacier, dan Mountain.', ['5 kelas', 'Probabilitas'], 'Kelas dengan probabilitas tertinggi menjadi prediksi. Angka ini bukan jaminan kebenaran.', 172, '#a8873f') ] %}
+<div class="cnn">
+  <div class="cnn-view">
+    <div class="cnn-tools">
+      <button type="button" data-explode aria-pressed="true">Rapatkan</button>
+      <button type="button" data-tour aria-pressed="false">Tur Otomatis</button>
+      <label>Jarak layer <input type="range" min="2" max="34" value="26"></label>
+    </div>
+    <div class="cnn-stage">
+      <div class="cnn-row">
+        {% for s in stages %}
+        <button type="button" class="layer" data-go="{{ loop.index0 }}" style="--h:{{ s[8] }}px;--c:{{ s[9] }}" aria-label="{{ s[4] }}" {% if loop.first %}aria-current="step"{% endif %}><b>{{ s[0] }}</b><span>{{ s[2] }}</span></button>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="cnn-steps">
+      {% for s in stages %}<button type="button" data-go="{{ loop.index0 }}" {% if loop.first %}aria-current="step"{% endif %}>{{ loop.index }}. {{ s[1] }}</button>{% endfor %}
+    </div>
+  </div>
+  <div class="card cnn-info" aria-live="polite">
+    {% for s in stages %}
+    <div data-stage {% if not loop.first %}hidden{% endif %}>
+      <p class="meta"><span>Tahap {{ loop.index }} dari {{ stages|length }}</span><span class="shape">{{ s[3] }}</span></p>
+      <h3>{{ s[4] }}</h3>
+      <p>{{ s[5] }}</p>
+      <ul class="tags">{% for t in s[6] %}<li>{{ t }}</li>{% endfor %}</ul>
+      <div class="learned"><strong>Apa perannya pada tahap ini?</strong><p>{{ s[7] }}</p></div>
+    </div>
+    {% endfor %}
+    <div class="cnn-nav">
+      <button type="button" class="button secondary" data-prev>Sebelumnya</button>
+      <button type="button" class="button" data-next>Lapisan Berikutnya</button>
+    </div>
+  </div>
+</div>

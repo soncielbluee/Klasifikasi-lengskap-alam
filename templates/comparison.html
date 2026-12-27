@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% from "macros.html" import band %}
+{% block title %}Model Comparison | NatureLens AI{% endblock %}
+{% block content %}
+{{ band("Model Comparison", 'Semua angka dibaca dari hasil evaluasi pada <span class="u">data testing</span> di komputer ini. Precision, recall, dan F1 adalah rata-rata makro.', "layers") }}
+<div class="wrap page">
+
+  {% if best %}
+  <p class="verdict">
+    {% if best == 'tie' %}F1-score dan accuracy kedua model sama pada {{ results.densenet121.test_images }} gambar testing.
+    {% else %}{{ models[best].name }} unggul pada {{ results[best].test_images }} gambar testing, dengan F1-score {{ '%.2f'|format(results[best].f1 * 100) }}% dan accuracy {{ '%.2f'|format(results[best].accuracy * 100) }}%.{% endif %}
+  </p>
+  {% elif results.values()|select|list|length == 2 %}
+  <div class="notice">Kedua model dievaluasi pada data testing yang berbeda. Jalankan <code>python scripts/evaluate.py</code> agar bisa dibandingkan.</div>
+  {% endif %}
+
+  <div class="metric-columns">
+    {% for key, r in results.items() %}
+    <section class="metric-card">
+      <h2>{{ models[key].name }}</h2>
+      {% if r %}
+      {% if r.limited_training %}<p class="notice">Hasil training uji terbatas, bukan hasil penelitian.</p>{% endif %}
+      <dl class="metrics">
+        {% for field, label in [('accuracy','Accuracy'), ('precision','Precision'), ('recall','Recall'), ('f1','F1-Score')] %}
+        <div><dt>{{ label }}</dt><dd>{{ '%.2f'|format(r[field] * 100) }}%</dd></div>
+        {% endfor %}
+      </dl>
+      {% else %}
+      <p>Belum ada hasil evaluasi untuk model ini. Jalankan:</p>
+      <pre>{% if not models[key].available %}{{ models[key].command }}{% else %}python scripts/evaluate.py --model {{ key }}{% endif %}</pre>
+      {% endif %}
+    </section>
+    {% endfor %}
+  </div>
+
+  {% if results.values()|select|list %}
+  {% if comparable or results.values()|select|list|length == 1 %}
+  <h2>Perbandingan metrik</h2>
+  <div class="chart"><canvas id="metric-chart" role="img" aria-label="Grafik batang accuracy, precision, recall, dan F1-score"></canvas></div>
+  {% endif %}
+
+  <h2>Confusion matrix</h2>
+  <p>Baris adalah label asli, kolom adalah prediksi.</p>
+  <div class="metric-columns">
+    {% for key, r in results.items() if r %}
+    <div>
+      <h3>{{ models[key].name }}</h3>
+      <div class="table-scroll">
+      <table class="matrix">
+        <thead><tr><th></th>{% for c in classes %}<th>{{ c }}</th>{% endfor %}</tr></thead>
+        <tbody>
+          {% for row in r.confusion_matrix %}
+          {% set total = row|sum %}
+          <tr><th>{{ classes[loop.index0] }}</th>
+            {% for v in row %}{% set a = (v / total) if total else 0 %}<td style="--a: {{ a }}" {% if a > 0.55 %}class="dark"{% endif %}>{{ v }}</td>{% endfor %}
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+
+  <h2>Classification report</h2>
+  <div class="metric-columns">
+    {% for key, r in results.items() if r %}
+    <div><h3>{{ models[key].name }}</h3><pre class="report">{{ r.report_text }}</pre></div>
+    {% endfor %}
+  </div>
+
+  <h2>Riwayat training</h2>
+  {% for key, r in results.items() if r and r.history %}
+  <h3>{{ models[key].name }}</h3>
+  <div class="metric-columns">
+    <div class="chart"><canvas data-history="{{ key }}" data-metric="accuracy" role="img" aria-label="Training dan validation accuracy {{ models[key].name }}"></canvas></div>
+    <div class="chart"><canvas data-history="{{ key }}" data-metric="loss" role="img" aria-label="Training dan validation loss {{ models[key].name }}"></canvas></div>
+  </div>
+  {% endfor %}
+  {% endif %}
+</div>
+{% endblock %}
+{% block scripts %}
+{% if results.values()|select|list %}
+<script type="application/json" id="chart-data">
+  {
+  {% for key, r in results.items() if r %}
+    "{{ key }}": {{ {'name': models[key].name, 'metrics': [r.accuracy, r.precision, r.recall, r.f1], 'history': r.history}|tojson }}{% if not loop.last %},{% endif %}
+  {% endfor %}
+  }
+</script>
+<script src="{{ url_for('static', filename='vendor/chart.umd.min.js') }}"></script>
+<script src="{{ url_for('static', filename='js/comparison.js') }}"></script>
+{% endif %}
+{% endblock %}

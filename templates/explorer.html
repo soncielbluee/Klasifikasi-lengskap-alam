@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% from "macros.html" import band %}
+{% block title %}Nature Explorer | NatureLens AI{% endblock %}
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/explore.css') }}">
+{% set dots = {'Coast': '#4f8a8b', 'Desert': '#c28f45', 'Forest': '#2f5d43', 'Glacier': '#6f9fb8', 'Mountain': '#5d6b61'} %}
+{{ band("Nature Explorer", '<span class="u">Lima kategori</span> lanskap alam yang dikenali NatureLens AI. Saat Anda menggulir atau memilih kategori, warna kabut latar menyesuaikan.', "compass") }}
+<nav class="biomes" aria-label="Kategori">
+  <div class="wrap">
+    {% for c in classes %}<a class="pill" style="--dot:{{ dots[c] }}" href="#{{ c|lower }}">{{ c }}</a>{% endfor %}
+    <p class="now">Atmosfer: <strong id="biome-now"></strong></p>
+  </div>
+</nav>
+<div class="misty">
+<div class="wrap explorer-list">
+  {% for c in classes %}
+  {% set info = landscapes[c] %}
+  <article class="entry" id="{{ c|lower }}" data-name="{{ c }} ({{ info.indonesian }})">
+    <figure><img src="{{ image_url(c|lower) }}" alt="Contoh lanskap {{ info.indonesian|lower }}" loading="lazy"></figure>
+    <div>
+      <h2>{{ c }} <small>{{ info.indonesian }}</small></h2>
+      <p>{{ info.short }}</p>
+      <h3>Karakteristik visual</h3>
+      <ul>{% for t in info.traits %}<li>{{ t }}</li>{% endfor %}</ul>
+      <h3>Tahukah Anda</h3>
+      <p>{{ info.fact }}</p>
+    </div>
+  </article>
+  {% endfor %}
+</div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/explore.js') }}"></script>{% endblock %}

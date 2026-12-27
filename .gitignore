@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+dataset/original/*
+dataset/processed/*
+models/**/*.keras
+models/**/metadata.json
+results/**/*.json
+results/**/*.png
+results/**/*.txt
+static/results/*
+static/images/dataset/*
+!**/.gitkeep

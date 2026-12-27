@@ -1,0 +1,65 @@
+{% macro model_picker(models) %}
+<fieldset class="choice">
+  <legend>Model</legend>
+  {% set preferred = 'densenet121' if models.densenet121.available or not models.custom_cnn.available else 'custom_cnn' %}
+  {% for key, m in models.items() %}
+  <label>
+    <input type="radio" name="model" value="{{ key }}" {% if key == preferred %}checked{% endif %}>
+    <span>{{ m.name }}{% if not m.available %} <small>belum dilatih</small>{% endif %}</span>
+  </label>
+  {% endfor %}
+</fieldset>
+{% endmacro %}
+
+{% macro training_notice(models, keys) %}
+{% set missing = [] %}
+{% for key in keys %}{% if not models[key].available %}{% set _ = missing.append(models[key]) %}{% endif %}{% endfor %}
+{% if missing %}
+<div class="notice">
+  <strong>{% for m in missing %}{{ m.name }}{% if not loop.last %} dan {% endif %}{% endfor %} belum dilatih.</strong>
+  <p>Siapkan dataset, lalu jalankan di terminal:</p>
+  <pre>python scripts/prepare_dataset.py
+{% for m in missing %}{{ m.command }}
+{% endfor %}</pre>
+</div>
+{% endif %}
+{% for key in keys %}{% if models[key].available and models[key].metadata and models[key].metadata.limited %}
+<div class="notice">{{ models[key].name }} saat ini berasal dari training uji dengan data atau bobot terbatas. Latih ulang secara penuh sebelum memakai hasilnya.</div>
+{% endif %}{% endfor %}
+{% endmacro %}
+
+{% macro result_panel() %}
+<section class="result" id="result" aria-live="polite" hidden>
+  <p class="result-model" data-field="model"></p>
+  <h2 data-field="label"></h2>
+  <p class="confidence"><span data-field="confidence"></span> confidence</p>
+  <p data-field="description"></p>
+  <h3>Tiga prediksi teratas</h3>
+  <ol class="bars" data-field="top"></ol>
+  <p class="hint">Model hanya mengenal lima kelas, sehingga foto apa pun akan dimasukkan ke salah satunya. Confidence bukan jaminan kebenaran.</p>
+  <p class="notice" data-field="limited" hidden>Model ini dari training uji terbatas. Jangan jadikan hasilnya acuan.</p>
+</section>
+{% endmacro %}
+
+{% macro icon(name) %}
+<svg viewBox="0 0 48 48" fill="none" stroke="#1f3d2f" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+{% if name == 'image' %}<path d="M4 13V5h9M35 5h9v8M44 35v8h-9M13 43H4v-8"/><path d="M10 34l10-15 7 9 4-5 7 11Z" fill="#9aad93"/><circle cx="32" cy="14" r="3.2" fill="#c6a257" stroke="none"/>
+{% elif name == 'grid' %}<rect x="19" y="19" width="10" height="10" fill="#9aad93" stroke="none"/><rect x="29" y="30" width="9" height="9" fill="#c6a257" stroke="none"/><rect x="7" y="7" width="34" height="34" rx="3"/><path d="M18.3 7v34M29.7 7v34M7 18.3h34M7 29.7h34"/>
+{% elif name == 'target' %}<circle cx="24" cy="24" r="14" fill="#c9d2bd"/><circle cx="24" cy="24" r="6" fill="#a8914f" stroke="none"/><path d="M24 3v8M24 37v8M3 24h8M37 24h8"/>
+{% elif name == 'layers' %}<path d="M6 31l18 9 18-9-18-9Z" fill="#1f3d2f"/><path d="M6 23l18 9 18-9-18-9Z" fill="#9aad93"/><path d="M6 15l18 9 18-9-18-9Z" fill="#c6a257"/>
+{% elif name == 'compass' %}<circle cx="24" cy="24" r="19"/><path d="M31 17l-4 10-10 4 4-10Z" fill="#c6a257"/>
+{% endif %}
+</svg>
+{% endmacro %}
+
+{% macro band(title, intro, name) %}
+<section class="band">
+  <div class="wrap">
+    <div class="glass">
+      <h1>{{ title }}</h1>
+      <p>{{ intro|safe }}</p>
+    </div>
+    <span class="tile">{{ icon(name) }}</span>
+  </div>
+</section>
+{% endmacro %}

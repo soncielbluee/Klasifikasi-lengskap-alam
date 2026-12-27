@@ -1,0 +1,128 @@
+{% extends "base.html" %}
+{% from "macros.html" import icon %}
+{% block content %}
+{% set order = ['Coast', 'Desert', 'Forest', 'Glacier', 'Mountain'] %}
+{% set dots = {'Coast': '#4f8a8b', 'Desert': '#c28f45', 'Forest': '#2f5d43', 'Glacier': '#6f9fb8', 'Mountain': '#5d6b61'} %}
+{% set zones = {'Coast': 'Garis Pantai & Laut', 'Desert': 'Dataran Kering & Bukit Pasir', 'Forest': 'Tutupan Pohon Rapat', 'Glacier': 'Zona Es & Gletser Alpin', 'Mountain': 'Puncak & Punggungan'} %}
+<div class="hero-wrap">
+  <section class="hero wrap">
+    <div class="hero-text glass">
+      <p class="kicker">Klasifikasi Lanskap Alam &amp; Explainable AI</p>
+      <h1>NatureLens AI</h1>
+      <p class="lead">Discover Nature Through Artificial Intelligence.</p>
+      <p>Unggah atau potret sebuah pemandangan. Dua model deep learning (Custom CNN dan DenseNet121) akan mengklasifikasikannya ke <span class="u">lima lanskap alam</span>, lengkap dengan peta perhatian Grad-CAM.</p>
+      <p class="actions">
+        <a class="button" href="/classification">Mulai Klasifikasi</a>
+        <a class="button secondary" href="/camera">Buka Kamera</a>
+      </p>
+      <a class="learn" href="#arsitektur">Pahami Custom CNN dulu</a>
+      <dl class="stats">
+        <div><dt>5 Kelas</dt><dd>Coast hingga Mountain</dd></div>
+        <div><dt>2 Arsitektur</dt><dd>Custom CNN &amp; DenseNet121</dd></div>
+        <div><dt>6000 Gambar</dt><dd>Target dataset seimbang</dd></div>
+      </dl>
+    </div>
+    <figure class="showcase">
+      <img src="{{ image_url('hero') }}" alt="Bukit pasir gurun saat matahari rendah">
+      <figcaption><strong>Klasifikasi berbasis citra lanskap</strong><span>Input JPG / PNG &amp; kamera</span></figcaption>
+      <div class="pills" role="group" aria-label="Warna kabut latar">
+        <span>Atmosfer kabut:</span>
+        {% for name in order %}<button type="button" class="pill" style="--dot:{{ dots[name] }}" data-atmosphere="{{ name|lower }}" aria-pressed="{{ 'true' if name == 'Forest' else 'false' }}">{{ name }}</button>{% endfor %}
+      </div>
+    </figure>
+  </section>
+</div>
+
+<section class="transect" aria-labelledby="transect-title">
+  <div class="wrap head-row">
+    <div>
+      <h2 id="transect-title">Lima lanskap, dari laut ke puncak</h2>
+      <p>Arahkan kursor ke salah satu untuk melihat ciri visualnya.</p>
+    </div>
+    <a class="button" href="/explorer">Buka Nature Explorer</a>
+  </div>
+  <div class="wrap transect-strip">
+    {% for name in order %}
+    <a class="station station-{{ loop.index }}{{ ' on' if loop.first }}" data-key="{{ name|lower }}" href="/explorer#{{ name|lower }}">
+      <span class="station-photo"><img src="{{ image_url(name|lower) }}" alt="" loading="lazy"></span>
+      <span class="station-name">{{ name }}</span>
+      <span class="station-sub">{{ landscapes[name].indonesian }}</span>
+    </a>
+    {% endfor %}
+  </div>
+  <div class="wrap">
+    {% for name in order %}
+    {% set info = landscapes[name] %}
+    <div class="detail" data-detail="{{ name|lower }}" {% if not loop.first %}hidden{% endif %}>
+      <div>
+        <h3>{{ name }} <small>({{ info.indonesian }})</small> <span class="zone">{{ zones[name] }}</span></h3>
+        <p>{{ info.short }}</p>
+        <p class="fact">{{ info.fact }}</p>
+      </div>
+      <div>
+        <p>Ciri visual utama</p>
+        <ul class="tags">{% for t in info.traits %}<li>{{ t }}</li>{% endfor %}</ul>
+        <a class="button" href="/explorer#{{ name|lower }}">Jelajahi {{ name }} di Explorer</a>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="wrap block">
+  <div class="head-row"><div>
+    <h2>Cara kerja &amp; fitur utama</h2>
+    <p>Setiap tahap, dari memasukkan gambar sampai penjelasan visual, bisa dicoba langsung.</p>
+  </div></div>
+  <ol class="flow">
+    {% for tile, title, text, url, label in [
+      ('image', 'Masukkan Gambar', 'Unggah berkas JPG atau PNG, dengan pengecekan kualitas otomatis (resolusi, ketajaman, dan kecerahan).', '/classification', 'Buka Classification'),
+      ('grid', 'Kamera & Preprocessing', 'Ambil foto dari kamera perangkat. Ukuran dan nilai piksel disesuaikan untuk tiap model.', '/camera', 'Buka Camera'),
+      ('layers', 'Klasifikasi & Komparasi', 'Bandingkan prediksi dan metrik evaluasi Custom CNN dengan DenseNet121.', '/comparison', 'Lihat Comparison'),
+      ('target', 'Penjelasan Grad-CAM', 'Lihat area gambar yang paling memengaruhi keputusan DenseNet121.', '/gradcam', 'Buka Grad-CAM')] %}
+    <li class="card">
+      <span class="top"><span class="tile">{{ icon(tile) }}</span></span>
+      <h3>{{ title }}</h3>
+      <p>{{ text }}</p>
+      <a href="{{ url }}"><span>{{ label }}</span><span aria-hidden="true">›</span></a>
+    </li>
+    {% endfor %}
+  </ol>
+</section>
+
+<section class="soft block" id="arsitektur">
+  <div class="wrap">
+    <div class="head-row">
+      <div>
+        <h2>Pahami arsitektur Custom CNN secara interaktif</h2>
+        <p>Ikuti bagaimana citra 160 × 160 piksel melewati <span class="u">4 blok konvolusi</span>. Klik tiap lapisan atau geser jaraknya.</p>
+      </div>
+      <a class="button secondary" href="/about#custom-cnn">Detail lengkap di About</a>
+    </div>
+    {% include "_cnn.html" %}
+  </div>
+</section>
+
+<section class="wrap block">
+  <div class="head-row"><div>
+    <h2>Dua model yang dibandingkan</h2>
+    <p>Keduanya diuji pada pembagian data yang sama agar perbandingannya adil.</p>
+  </div></div>
+  <div class="duo">
+    {% for key, text, tags in [
+      ('custom_cnn', 'Jaringan konvolusi empat blok yang dibangun dan dilatih dari nol. Menjadi pembanding dasar.', ['Input 160 × 160', 'Filter 32 / 64 / 128 / 256', 'Global Average Pooling']),
+      ('densenet121', 'Transfer learning dari bobot ImageNet, dengan fine-tuning opsional.', ['Input 224 × 224', 'Bobot ImageNet', 'Mendukung Grad-CAM'])] %}
+    <article class="card">
+      <h3>{{ models[key].name }} <span class="badge {{ 'ready' if models[key].available }}">{{ 'Siap dipakai' if models[key].available else 'Belum dilatih' }}</span></h3>
+      <p>{{ text }}</p>
+      <ul class="tags">{% for t in tags %}<li>{{ t }}</li>{% endfor %}</ul>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="wrap">
+  <h2>Pembagian dataset</h2>
+  {% include "_dataset_table.html" %}
+</section>
+{% endblock %}

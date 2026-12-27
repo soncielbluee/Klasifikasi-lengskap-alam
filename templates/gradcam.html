@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% from "macros.html" import training_notice %}
+{% from "macros.html" import band %}
+{% block title %}Grad-CAM | NatureLens AI{% endblock %}
+{% block content %}
+{{ band("Visualisasi Grad-CAM", 'Lihat area gambar yang paling memengaruhi prediksi <span class="u">DenseNet121</span>. Unggah satu atau beberapa gambar, pilih salah satu dari daftar, lalu jalankan analisis.', "target") }}
+<div class="wrap page">
+  {{ training_notice(models, ['densenet121']) }}
+  <form id="gradcam-form" data-max-mb="{{ max_mb }}" novalidate>
+    <label class="dropzone compact" id="dropzone">
+      <input type="file" id="file" multiple accept=".jpg,.jpeg,.png,image/jpeg,image/png">
+      <span class="dropzone-text"><strong>Tarik gambar ke sini</strong> atau klik untuk memilih</span>
+    </label>
+    <div class="tray" id="tray" role="listbox" aria-label="Gambar yang diunggah"></div>
+    <button class="button" type="submit" id="analyze" disabled>Jalankan Grad-CAM</button>
+    <p class="loading" id="loading" hidden><span class="spinner"></span> Menghitung gradien.</p>
+    <p class="error" id="error" role="alert" hidden></p>
+  </form>
+  <section id="cam-result" aria-live="polite" hidden>
+    <h2><span data-field="label"></span> <small data-field="confidence"></small></h2>
+    <div class="triptych">
+      <figure><img data-field="original" alt="Gambar asli"><figcaption>Original image</figcaption></figure>
+      <figure><img data-field="heatmap" alt="Heatmap Grad-CAM"><figcaption>Grad-CAM heatmap</figcaption></figure>
+      <figure><img data-field="overlay" alt="Heatmap ditumpuk di atas gambar asli"><figcaption>Overlay</figcaption></figure>
+    </div>
+    <div class="scale" aria-hidden="true"><span>Pengaruh rendah</span><i></i><span>Pengaruh tinggi</span></div>
+    <p class="explanation" data-field="explanation"></p>
+  </section>
+</div>
+{% endblock %}

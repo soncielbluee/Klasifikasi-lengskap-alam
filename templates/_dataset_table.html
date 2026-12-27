@@ -1,0 +1,24 @@
+{% if report %}
+<p>Dihitung dari dataset terpilih di komputer ini: {{ report.total }} gambar, seed {{ report.seed }}.</p>
+{% else %}
+<p>Dataset belum disiapkan di komputer ini. Tabel berikut adalah target pembagian, bukan hasil hitungan.</p>
+{% endif %}
+<div class="table-scroll">
+<table>
+  <thead><tr><th>Kelas</th><th>Train</th><th>Validation</th><th>Test</th><th>Total</th></tr></thead>
+  <tbody>
+    {% for c in classes %}
+    {% set a = report.counts.train[c] if report else targets.train %}
+    {% set b = report.counts.val[c] if report else targets.val %}
+    {% set t = report.counts.test[c] if report else targets.test %}
+    <tr><th>{{ c }}</th><td>{{ a }}</td><td>{{ b }}</td><td>{{ t }}</td><td>{{ a + b + t }}</td></tr>
+    {% endfor %}
+  </tbody>
+  <tfoot>
+    {% set sa = report.counts.train.values()|sum if report else targets.train * classes|length %}
+    {% set sb = report.counts.val.values()|sum if report else targets.val * classes|length %}
+    {% set st = report.counts.test.values()|sum if report else targets.test * classes|length %}
+    <tr><th>Total Dataset</th><td>{{ sa }}</td><td>{{ sb }}</td><td>{{ st }}</td><td>{{ sa + sb + st }}</td></tr>
+  </tfoot>
+</table>
+</div>
