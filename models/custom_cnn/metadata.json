@@ -1,0 +1,23 @@
+{
+  "run_id": "0eb436e04302406cb4e43d651718850e",
+  "display_name": "Custom CNN",
+  "class_names": [
+    "Coast",
+    "Desert",
+    "Forest",
+    "Glacier",
+    "Mountain"
+  ],
+  "image_size": 160,
+  "trained": "2026-12-26T09:47:50",
+  "epochs_run": 21,
+  "best_epoch": 14,
+  "best_val_loss": 0.6955729126930237,
+  "best_val_accuracy": 0.7413333058357239,
+  "fine_tuned": false,
+  "pretrained": null,
+  "limited": false,
+  "train_images": 5000,
+  "val_images": 750,
+  "tensorflow": "2.22.1"
+}

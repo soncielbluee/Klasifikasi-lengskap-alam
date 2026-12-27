@@ -11,7 +11,7 @@ import threading
 import numpy as np
 
 import config
-from utils import preprocessing
+from utils import lite, preprocessing
 
 SIZE = 224
 NEIGHBORS = 5
@@ -30,6 +30,8 @@ def reference_path():
 def backbone():
     global _backbone
     with _lock:
+        if _backbone is None and lite.ENABLED:
+            _backbone = lite.LiteModel(config.MODELS_DIR / "backbone" / "model.tflite")
         if _backbone is None:
             import tensorflow as tf
 
@@ -58,7 +60,7 @@ def check(img):
     """Kembalikan hasil penyaringan, atau available=False bila belum dibuat."""
     global _reference
     path = reference_path()
-    if not path.is_file():
+    if not path.is_file() or (lite.ENABLED and not (config.MODELS_DIR / "backbone" / "model.tflite").is_file()):
         return {"available": False}
     stamp = path.stat().st_mtime_ns
     if _reference is None or _reference[0] != stamp:

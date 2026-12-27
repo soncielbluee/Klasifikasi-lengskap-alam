@@ -9,6 +9,7 @@ import numpy as np
 from PIL import Image, ImageOps, UnidentifiedImageError
 
 import config
+from utils import lite
 
 Image.MAX_IMAGE_PIXELS = config.MAX_IMAGE_PIXELS
 
@@ -46,6 +47,10 @@ def resize_array(img, size):
 def normalize(batch, model_key):
     """Normalisasi batch piksel 0-255 sesuai model (array NumPy atau tensor)."""
     if model_key == "densenet121":
+        if lite.ENABLED:  # rumus yang sama dengan preprocess_input DenseNet
+            mean = np.array([0.485, 0.456, 0.406], dtype="float32")
+            std = np.array([0.229, 0.224, 0.225], dtype="float32")
+            return (batch.astype("float32") / 255.0 - mean) / std
         from tensorflow.keras.applications.densenet import preprocess_input
 
         if isinstance(batch, np.ndarray):

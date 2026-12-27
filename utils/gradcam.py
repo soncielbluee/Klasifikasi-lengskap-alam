@@ -16,6 +16,9 @@ def target_layer_name(model):
 
 def compute_heatmap(model, batch, class_index=None):
     """Kembalikan (heatmap 0..1 beresolusi feature map, indeks kelas)."""
+    if hasattr(model, "heatmap"):  # mode ringan di server
+        return model.heatmap(batch, class_index)
+
     import tensorflow as tf
 
     grad_model = tf.keras.Model(

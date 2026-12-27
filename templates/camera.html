@@ -4,7 +4,7 @@
 {% block title %}Kamera | NatureLens AI{% endblock %}
 {% block content %}
 <link rel="stylesheet" href="{{ url_for('static', filename='css/features.css') }}">
-{{ band("Klasifikasi dari kamera", 'Arahkan kamera ke pemandangan atau foto lanskap. Foto hanya dikirim ke <span class="u">server lokal</span>, yaitu komputer yang menjalankan aplikasi ini.', "grid") }}
+{{ band("Klasifikasi dari kamera", 'Arahkan kamera ke pemandangan atau foto lanskap. Foto hanya dikirim ke <span class="u">server aplikasi ini</span> untuk diproses.', "grid") }}
 <div class="wrap page">
   {{ training_notice(models, ['custom_cnn', 'densenet121']) }}
   <div class="workspace">

@@ -1,0 +1,23 @@
+{
+  "run_id": "87ce7c390a284207891724fcf7abe59e",
+  "display_name": "DenseNet121",
+  "class_names": [
+    "Coast",
+    "Desert",
+    "Forest",
+    "Glacier",
+    "Mountain"
+  ],
+  "image_size": 224,
+  "trained": "2026-12-26T11:31:14",
+  "epochs_run": 25,
+  "best_epoch": 8,
+  "best_val_loss": 0.48128485679626465,
+  "best_val_accuracy": 0.8293333053588867,
+  "fine_tuned": true,
+  "pretrained": "ImageNet",
+  "limited": false,
+  "train_images": 5000,
+  "val_images": 750,
+  "tensorflow": "2.22.1"
+}

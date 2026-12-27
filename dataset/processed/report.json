@@ -1,0 +1,32 @@
+{
+  "created": "2026-12-26T08:37:24",
+  "seed": 42,
+  "source_format": "folder gambar",
+  "counts": {
+    "train": {
+      "Coast": 1000,
+      "Desert": 1000,
+      "Forest": 1000,
+      "Glacier": 1000,
+      "Mountain": 1000
+    },
+    "val": {
+      "Coast": 150,
+      "Desert": 150,
+      "Forest": 150,
+      "Glacier": 150,
+      "Mountain": 150
+    },
+    "test": {
+      "Coast": 50,
+      "Desert": 50,
+      "Forest": 50,
+      "Glacier": 50,
+      "Mountain": 50
+    }
+  },
+  "total": 6000,
+  "test_fingerprint": "9ba68010736e8fe4",
+  "duplicates_skipped": 89,
+  "corrupt_skipped": 0
+}

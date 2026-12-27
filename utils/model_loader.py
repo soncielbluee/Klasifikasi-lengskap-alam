@@ -3,6 +3,7 @@ import json
 import threading
 
 import config
+from utils import lite
 
 
 class ModelNotAvailable(RuntimeError):
@@ -14,7 +15,7 @@ _lock = threading.Lock()
 
 
 def model_path(key):
-    return config.MODELS_DIR / key / "model.keras"
+    return config.MODELS_DIR / key / ("model.tflite" if lite.ENABLED else "model.keras")
 
 
 def metadata_path(key):
@@ -51,10 +52,13 @@ def load(key):
         stamp = model_path(key).stat().st_mtime_ns
         cached = _cache.get(key)
         if cached is None or cached[0] != stamp:
-            import tensorflow as tf
-
             try:
-                model = tf.keras.models.load_model(model_path(key), compile=False)
+                if lite.ENABLED:
+                    model = lite.LiteModel(model_path(key))
+                else:
+                    import tensorflow as tf
+
+                    model = tf.keras.models.load_model(model_path(key), compile=False)
             except Exception as exc:  # berkas rusak atau versi TensorFlow berbeda
                 raise ModelNotAvailable(f"Model {name} gagal dimuat: {exc}. Latih ulang model.") from exc
             _cache[key] = cached = (stamp, model)

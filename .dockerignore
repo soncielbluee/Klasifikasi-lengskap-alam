@@ -1,0 +1,8 @@
+.venv
+.git
+__pycache__
+dataset/original
+dataset/processed/train
+dataset/processed/val
+dataset/processed/test
+models/**/*.keras
