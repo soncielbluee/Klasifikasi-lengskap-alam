@@ -1,0 +1,95 @@
+{
+  "model": "densenet121",
+  "run_id": "87ce7c390a284207891724fcf7abe59e",
+  "evaluated": "2026-12-27T12:58:24",
+  "test_images": 250,
+  "test_fingerprint": "9ba68010736e8fe4",
+  "limited_training": false,
+  "accuracy": 0.904,
+  "precision": 0.9032438483657321,
+  "recall": 0.9039999999999999,
+  "f1": 0.9022432513795117,
+  "confusion_matrix": [
+    [
+      49,
+      1,
+      0,
+      0,
+      0
+    ],
+    [
+      2,
+      48,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      48,
+      0,
+      2
+    ],
+    [
+      1,
+      1,
+      0,
+      44,
+      4
+    ],
+    [
+      1,
+      4,
+      1,
+      7,
+      37
+    ]
+  ],
+  "report": {
+    "Coast": {
+      "precision": 0.9245283018867925,
+      "recall": 0.98,
+      "f1-score": 0.9514563106796117,
+      "support": 50.0
+    },
+    "Desert": {
+      "precision": 0.8888888888888888,
+      "recall": 0.96,
+      "f1-score": 0.9230769230769231,
+      "support": 50.0
+    },
+    "Forest": {
+      "precision": 0.9795918367346939,
+      "recall": 0.96,
+      "f1-score": 0.9696969696969697,
+      "support": 50.0
+    },
+    "Glacier": {
+      "precision": 0.8627450980392157,
+      "recall": 0.88,
+      "f1-score": 0.8712871287128713,
+      "support": 50.0
+    },
+    "Mountain": {
+      "precision": 0.8604651162790697,
+      "recall": 0.74,
+      "f1-score": 0.7956989247311828,
+      "support": 50.0
+    },
+    "accuracy": 0.904,
+    "macro avg": {
+      "precision": 0.9032438483657321,
+      "recall": 0.9039999999999999,
+      "f1-score": 0.9022432513795117,
+      "support": 250.0
+    },
+    "weighted avg": {
+      "precision": 0.9032438483657322,
+      "recall": 0.904,
+      "f1-score": 0.9022432513795117,
+      "support": 250.0
+    }
+  },
+  "report_text": "              precision    recall  f1-score   support\n\n       Coast     0.9245    0.9800    0.9515        50\n      Desert     0.8889    0.9600    0.9231        50\n      Forest     0.9796    0.9600    0.9697        50\n     Glacier     0.8627    0.8800    0.8713        50\n    Mountain     0.8605    0.7400    0.7957        50\n\n    accuracy                         0.9040       250\n   macro avg     0.9032    0.9040    0.9022       250\nweighted avg     0.9032    0.9040    0.9022       250\n"
+}
