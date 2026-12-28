@@ -6,7 +6,7 @@ Klasifikasi Lanskap Alam Menggunakan Custom CNN dan DenseNet121 Berbasis Web den
 
 ## Live Demo
 
-https://ntd8lvlm-5000.asse.devtunnels.ms/
+https://klasifikasi-lengskap-alam-production.up.railway.app
 
 ## 1. Deskripsi Proyek
 
